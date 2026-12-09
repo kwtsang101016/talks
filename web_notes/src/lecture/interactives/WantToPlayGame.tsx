@@ -108,23 +108,25 @@ export function WantToPlayGame() {
             <p className={styles.cardNum}>Data</p>
             <p className={styles.monoBlock}>{DATA}</p>
             <p className={styles.muted} style={{ marginTop: 8 }}>
-              <InlineMath tex="n=10" />, <InlineMath tex="\\sigma" /> unknown, normal population.
+              <InlineMath tex="n=10" />, <InlineMath tex={String.raw`\sigma`} /> unknown, normal
+              population.
             </p>
           </div>
           <div className={styles.jigsawCard} style={{ marginTop: 12 }}>
             <p className={styles.cardNum}>Task</p>
             <p style={{ margin: 0, lineHeight: 1.5 }}>
-              Give a <strong>95% lower confidence bound</strong> for <InlineMath tex="\\mu" /> as{" "}
-              <InlineMath tex="[L,\\infty)" />. Does it support <InlineMath tex="\\mu\\ge 50" />?
+              Give a <strong>95% lower confidence bound</strong> for <InlineMath tex={String.raw`\mu`} />{" "}
+              as <InlineMath tex={String.raw`[L,\infty)`} />. Does it support{" "}
+              <InlineMath tex={String.raw`\mu\ge 50`} />?
             </p>
           </div>
           <details className={styles.jigsawSolution}>
             <summary>Solution (for after the try)</summary>
             <p>
-              <InlineMath tex="\\bar{x}=52.5,\\ s\\approx 3.028,\\ t_{0.05}(9)=1.833" />
+              <InlineMath tex={String.raw`\bar{x}=52.5,\ s\approx 3.028,\ t_{0.05}(9)=1.833`} />
             </p>
             <p>
-              <InlineMath tex="L\\approx 50.745\\Rightarrow [50.745,\\infty)" />. Since{" "}
+              <InlineMath tex={String.raw`L\approx 50.745\Rightarrow [50.745,\infty)`} />. Since{" "}
               <InlineMath tex="L>50" />, the claim is supported.
             </p>
           </details>

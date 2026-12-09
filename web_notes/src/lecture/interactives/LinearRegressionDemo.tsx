@@ -54,17 +54,17 @@ export function LinearRegressionDemo() {
     <div className={styles.demoSplit}>
       <div>
         <div className={styles.formulaBox}>
-          <DisplayMath tex={"Y=\\alpha+\\beta X+\\varepsilon,\\quad \\varepsilon\\sim N(0,\\sigma^2)"} />
+          <DisplayMath tex={String.raw`Y=\alpha+\beta X+\varepsilon,\quad \varepsilon\sim N(0,\sigma^2)`} />
           <p className={styles.muted} style={{ marginTop: 10 }}>
-            Fixed design points <InlineMath tex="X=1,2,\\ldots,10" />. The red line is{" "}
-            <InlineMath tex="E(Y\\mid X)=\\alpha+\\beta X" />. Errors redraw only when{" "}
-            <InlineMath tex="\\sigma^2" /> changes (or you reshuffle).
+            Fixed design points <InlineMath tex={String.raw`X=1,2,\ldots,10`} />. The red line is{" "}
+            <InlineMath tex={String.raw`E(Y\mid X)=\alpha+\beta X`} />. Errors redraw only when{" "}
+            <InlineMath tex={String.raw`\sigma^2`} /> changes (or you reshuffle).
           </p>
         </div>
 
         <label className={styles.sliderRow}>
           <span>
-            <InlineMath tex="\\alpha" /> = {alpha.toFixed(2)}
+            <InlineMath tex={String.raw`\alpha`} /> = {alpha.toFixed(2)}
           </span>
           <input
             type="range"
@@ -77,7 +77,7 @@ export function LinearRegressionDemo() {
         </label>
         <label className={styles.sliderRow}>
           <span>
-            <InlineMath tex="\\beta" /> = {beta.toFixed(2)}
+            <InlineMath tex={String.raw`\beta`} /> = {beta.toFixed(2)}
           </span>
           <input
             type="range"
@@ -90,7 +90,7 @@ export function LinearRegressionDemo() {
         </label>
         <label className={styles.sliderRow}>
           <span>
-            <InlineMath tex="\\sigma^2" /> = {sigma2.toFixed(2)}
+            <InlineMath tex={String.raw`\sigma^2`} /> = {sigma2.toFixed(2)}
           </span>
           <input
             type="range"
