@@ -301,6 +301,400 @@
   line-height: 1.45;
 }
 
+.mathDisplay {
+  display: block;
+  text-align: center;
+}
+
+.mathDisplay :global(.katex) {
+  font-size: 1.2em;
+  color: var(--ink);
+}
+
+.mathInline :global(.katex) {
+  font-size: 1em;
+}
+
+.demoSplit {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(280px, 1.1fr);
+  gap: clamp(18px, 3vw, 32px);
+  margin-top: 16px;
+  align-items: start;
+}
+
+.formulaBox {
+  padding: 14px 16px;
+  background: var(--white);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  margin-bottom: 14px;
+}
+
+.sliderRow {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  font: 700 14px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.sliderRow input[type="range"] {
+  width: 100%;
+  accent-color: var(--red);
+}
+
+.plotCard {
+  padding: 10px;
+  background: var(--white);
+  border: 4px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.axisLabel,
+.plotLegend {
+  font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  fill: var(--ink);
+}
+
+.plotLegend {
+  fill: var(--red);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.chip,
+.quizChip {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+
+.chipActive {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.chipCorrect {
+  background: #d9edf1;
+}
+
+.chipWrong {
+  background: #ffdfd3;
+}
+
+.quizScore {
+  margin-left: 6px;
+  font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+}
+
+.quizChips {
+  margin-top: 8px;
+}
+
+.quizCounter {
+  margin: 18px 0 4px;
+  color: var(--red);
+  font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.quizPrompt {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.choice {
+  min-height: 72px;
+  padding: 0 14px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--white);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+
+.primary {
+  min-height: 42px;
+  padding: 0 14px;
+  color: var(--white);
+  background: var(--red);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+
+.quizChoice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  font: 500 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.quizChoice:disabled {
+  cursor: default;
+}
+
+.quizChoice:disabled:hover {
+  transform: none;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.quizChoiceDim {
+  opacity: 0.55;
+}
+
+.quizLetter {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--white);
+  background: var(--ink);
+  font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.choiceCorrect {
+  background: #d9edf1;
+}
+
+.choiceWrong {
+  background: #ffdfd3;
+}
+
+.choiceSelected {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.answer {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  border-left: 6px solid var(--paper);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.answer p {
+  margin: 0 0 8px;
+}
+
+.answer p:last-child {
+  margin-bottom: 0;
+}
+
+.quizVerdict {
+  font-weight: 800;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.quizNav button:disabled,
+.quizNav button:disabled:hover {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.jigsawWrap {
+  margin-top: 4px;
+}
+
+.jigsawMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font: 700 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.jigsawMeta a {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.jigsawGrid {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.7fr) minmax(260px, 1.3fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.jigsawLeft {
+  text-align: center;
+}
+
+.mask {
+  width: min(168px, 42vw);
+  filter: drop-shadow(0 10px 16px rgba(30, 27, 75, 0.25));
+}
+
+.mouthClosed {
+  opacity: 1;
+}
+
+.mouthOpen {
+  opacity: 0;
+}
+
+.maskSpeaking .mouthClosed {
+  opacity: 0;
+}
+
+.maskSpeaking .mouthOpen {
+  opacity: 1;
+}
+
+.jigsawPlay {
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--white);
+  background: #8b0a0a;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+
+.jigsawPlay:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.jigsawCard {
+  padding: 14px 16px;
+  background: var(--white);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.monoBlock {
+  margin: 0;
+  font: 700 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.jigsawSolution {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--ink);
+  color: var(--cream);
+  border: 2px dashed var(--paper);
+}
+
+.jigsawSolution summary {
+  cursor: pointer;
+  font: 800 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--paper);
+}
+
+.jigsawSolution p {
+  margin: 10px 0 0;
+  line-height: 1.45;
+}
+
+.promptList {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.promptItem {
+  padding: 14px 16px;
+  background: var(--white);
+  border: 3px solid var(--ink);
+}
+
+.promptItem strong {
+  display: block;
+  margin-bottom: 8px;
+  font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+.promptItem p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.promptCard {
+  margin: 8px 0 0;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  border-left: 6px solid var(--paper);
+  font: 500 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.logGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.orderedList,
+.bulletList {
+  margin: 14px 0 0;
+  padding-left: 1.2em;
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 900px;
+}
+
+.orderedList li,
+.bulletList li {
+  margin: 0.35em 0;
+}
+
+.inlineLink {
+  color: var(--paper);
+  font-weight: 800;
+}
+
+.inlineLinkDark {
+  color: var(--red);
+  font-weight: 800;
+}
+
 @media (max-width: 980px) {
   .nav {
     grid-template-columns: 1fr;
@@ -312,7 +706,10 @@
     max-width: none;
   }
 
-  .three {
+  .three,
+  .demoSplit,
+  .jigsawGrid,
+  .choices {
     grid-template-columns: 1fr;
   }
 

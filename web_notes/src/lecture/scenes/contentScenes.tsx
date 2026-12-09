@@ -55,8 +55,8 @@ export function FreeToolsScene() {
         </article>
       </div>
       <div className={styles.note}>
-        Flow for the rest of the talk: <strong>demo first</strong> (what students and instructors see) → then{" "}
-        <strong>prompts</strong> for setting up the same stack.
+        Next: three <strong>GitHub-only</strong> demos (simulation, MC game, AI-voice exercise) → then Render → usage
+        logs → setup prompts.
       </div>
       <div className={styles.aside}>
         <strong>Aside.</strong> I have also implemented an AI Tutor for STA2002, but that is not free — so it is not part
