@@ -53,7 +53,7 @@ export function ConceptQuiz({
 }: {
   quizId: string;
   title: string;
-  intro: string;
+  intro?: string;
   questions: QuizQuestion[];
   kicker?: string;
 }) {
@@ -150,9 +150,11 @@ export function ConceptQuiz({
   return (
     <SceneFrame kicker={kicker} title={title}>
       {progressChips}
-      <p className={styles.muted} style={{ marginTop: 12 }}>
-        <MathText text={intro} />
-      </p>
+      {intro ? (
+        <p className={styles.muted} style={{ marginTop: 12 }}>
+          <MathText text={intro} />
+        </p>
+      ) : null}
       <p className={styles.quizCounter}>
         Question {index + 1} of {total}
       </p>

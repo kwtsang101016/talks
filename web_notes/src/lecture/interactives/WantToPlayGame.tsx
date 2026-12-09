@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
 import { InlineMath } from "../Math";
-import styles from "../Talk.module.css";
+import styles from "./WantToPlayGame.module.css";
 
 const SCRIPT =
   "You advertised that the latches in your company have mean breaking strength at least 50. Many people have bought your products because of your claim. I brought one, which was WEAK! Now, let's play a game. Go pick up 10 latches on the shelf behind you — they are all your products. Then you can measure their strengths using the machine in front of you. If you can show that your claim is true with a 95 percent confidence level, I will forgive you for selling me a weak latch and let you go. Otherwise, you are a liar — and now you have to pay for it!";
-
-const DATA = "51, 55, 48, 53, 57, 50, 54, 49, 56, 52";
-const LIVE_URL = "https://kwtsang101016.github.io/dote2011/inclass/ex2_wanttoplayagame/";
 
 function pickVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
   const english = voices.filter((v) => /^en\b/i.test(v.lang) || /english/i.test(v.name));
@@ -50,20 +47,16 @@ export function WantToPlayGame() {
   };
 
   return (
-    <div className={styles.jigsawWrap}>
-      <div className={styles.jigsawMeta}>
-        <span>DOTE2011 · In-class Ex2 · Halloween</span>
-        <a href={LIVE_URL} target="_blank" rel="noreferrer">
-          Open full exercise ↗
-        </a>
-      </div>
+    <div className={styles.root}>
+      <div className={styles.wrap}>
+        <h1 className={styles.title}>I Want to Play a Game</h1>
+        <p className={styles.subtitle}>Halloween · 95% lower confidence bound for mean latch strength</p>
 
-      <div className={styles.jigsawGrid}>
-        <div className={styles.jigsawLeft}>
+        <div className={styles.maskWrap} aria-hidden="true">
           <svg
             className={`${styles.mask} ${speaking ? styles.maskSpeaking : ""}`}
             viewBox="0 0 160 170"
-            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
               <radialGradient id="faceGradExpo" cx="50%" cy="40%" r="65%">
@@ -73,9 +66,20 @@ export function WantToPlayGame() {
               </radialGradient>
             </defs>
             <path d="M42 48 C48 18, 112 18, 118 48 L108 52 C100 34, 60 34, 52 52 Z" fill="#111" />
+            <path d="M70 28 C78 8, 98 10, 102 30 L94 34 C90 20, 78 18, 74 32 Z" fill="#0a0a0a" />
             <ellipse cx="80" cy="92" rx="52" ry="58" fill="url(#faceGradExpo)" stroke="#2a1212" strokeWidth="3" />
             <ellipse cx="58" cy="82" rx="11" ry="13" fill="#12080a" />
             <ellipse cx="102" cy="82" rx="11" ry="13" fill="#12080a" />
+            <ellipse cx="61" cy="78" rx="3" ry="3.5" fill="#5a1a1a" opacity="0.55" />
+            <ellipse cx="105" cy="78" rx="3" ry="3.5" fill="#5a1a1a" opacity="0.55" />
+            <path
+              d="M118 96 c-2-10,-12-14,-18-8 c-6 6,0 14,8 12 c6-2,8-10,2-14 c-5-3,-12 0,-12 7"
+              fill="none"
+              stroke="#b01010"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+            <ellipse cx="80" cy="100" rx="7" ry="5" fill="#d2b09a" stroke="#2a1212" strokeWidth="1.5" />
             <path
               className={styles.mouthClosed}
               d="M62 120 Q80 132 98 120"
@@ -94,43 +98,56 @@ export function WantToPlayGame() {
               stroke="#2a1212"
               strokeWidth="2.5"
             />
+            <path className={styles.mouthOpen} d="M68 118 Q80 112 92 118" fill="#7a2030" opacity="0.85" />
           </svg>
-          <button className={styles.jigsawPlay} type="button" disabled={speaking} onClick={onPlay}>
-            {speaking ? "Speaking…" : "▶ Play Jigsaw (AI voice)"}
-          </button>
-          <p className={styles.muted} style={{ marginTop: 10 }}>
-            Voice via the browser’s speech synthesis — generated for the exercise, no paid audio API.
-          </p>
         </div>
 
-        <div>
-          <div className={styles.jigsawCard}>
-            <p className={styles.cardNum}>Data</p>
-            <p className={styles.monoBlock}>{DATA}</p>
-            <p className={styles.muted} style={{ marginTop: 8 }}>
-              <InlineMath tex="n=10" />, <InlineMath tex={String.raw`\sigma`} /> unknown, normal
-              population.
-            </p>
+        <section className={styles.card}>
+          <h2>Jigsaw’s message</h2>
+          <div className={styles.voiceRow}>
+            <button type="button" className={styles.play} disabled={speaking} onClick={onPlay}>
+              {speaking ? "Speaking…" : "▶ Play Jigsaw"}
+            </button>
           </div>
-          <div className={styles.jigsawCard} style={{ marginTop: 12 }}>
-            <p className={styles.cardNum}>Task</p>
-            <p style={{ margin: 0, lineHeight: 1.5 }}>
-              Give a <strong>95% lower confidence bound</strong> for <InlineMath tex={String.raw`\mu`} />{" "}
-              as <InlineMath tex={String.raw`[L,\infty)`} />. Does it support{" "}
-              <InlineMath tex={String.raw`\mu\ge 50`} />?
-            </p>
-          </div>
-          <details className={styles.jigsawSolution}>
-            <summary>Solution (for after the try)</summary>
-            <p>
-              <InlineMath tex={String.raw`\bar{x}=52.5,\ s\approx 3.028,\ t_{0.05}(9)=1.833`} />
-            </p>
-            <p>
-              <InlineMath tex={String.raw`L\approx 50.745\Rightarrow [50.745,\infty)`} />. Since{" "}
-              <InlineMath tex="L>50" />, the claim is supported.
-            </p>
-          </details>
-        </div>
+          <p className={styles.quote}>{SCRIPT}</p>
+        </section>
+
+        <section className={styles.card}>
+          <h2>Your data</h2>
+          <p className={styles.task}>
+            You randomly pick 10 latches and measure breaking strengths (kg). The population SD{" "}
+            <InlineMath tex={String.raw`\sigma`} /> is unknown; treat the sample as from a normal population with mean{" "}
+            <InlineMath tex={String.raw`\mu`} />.
+          </p>
+          <p className={styles.data}>51, 55, 48, 53, 57, 50, 54, 49, 56, 52</p>
+        </section>
+
+        <section className={styles.card}>
+          <h2>Task</h2>
+          <p className={styles.task}>
+            Give a <strong>95% lower confidence bound</strong> for <InlineMath tex={String.raw`\mu`} /> (write the
+            interval as <InlineMath tex={String.raw`[L,\,\infty)`} />
+            ). Then decide: does this support the claim <InlineMath tex={String.raw`\mu\ge 50`} /> at the 95% level?
+          </p>
+        </section>
+
+        <details className={styles.solution} open>
+          <summary>Solution</summary>
+          <p>
+            <InlineMath tex={String.raw`n=10,\ \bar{x}=52.5,\ s\approx 3.028,\ t_{0.05}(9)=1.833`} />
+          </p>
+          <p>
+            <InlineMath
+              tex={String.raw`L=\bar{x}-t_{0.05}(9)\,s/\sqrt{n}\approx 50.745\quad\Rightarrow\quad [50.745,\,\infty)`}
+            />
+          </p>
+          <p>
+            Since <InlineMath tex="L>50" />, the claim is supported — Jigsaw lets you go. Trap: do not use{" "}
+            <InlineMath tex={String.raw`t_{0.025}(9)=2.262`} /> (that is for two-sided intervals).
+          </p>
+        </details>
+
+        <p className={styles.footer}>No written submission · present in class · Happy Halloween</p>
       </div>
     </div>
   );

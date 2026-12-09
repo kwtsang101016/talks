@@ -8,7 +8,7 @@ const WORKBUDDY = "https://www.workbuddy.cn/ide/";
 const GITHUB_SIGNUP = "https://github.com/signup";
 const RENDER_SIGNUP = "https://render.com/";
 
-const GITHUB_PROMPT = `Create a small interactive teaching web app in this folder (Vite + React + TypeScript is fine).
+const GITHUB_PROMPT = `Create a small interactive teaching web app in this folder.
 
 Requirements:
 1) A multi-page slide deck with keyboard ← → navigation
@@ -18,7 +18,7 @@ Requirements:
 5) Build the site and help me push it to my GitHub account so it is public at
    https://MY_USERNAME.github.io/REPO_NAME/APP_NAME/
 
-Do not upload secrets. Guide me through any clicks I must do myself (create repo / enable Pages).`;
+Guide me through any clicks I must do myself (create repo / enable Pages).`;
 
 const RENDER_PROMPT = `I want to create a Render account and deploy a small webpage that collects students' realtime responses in class (for example seating / attendance or anonymous polls).
 
@@ -44,7 +44,7 @@ Never collect personal identifiers. Keep the instructions suitable for a non-pro
 
 export function RenderIntroScene() {
   return (
-    <SceneFrame kicker="Pillar 2 · Render" title="Realtime classroom responses">
+    <SceneFrame kicker="Pillar 2 · Live class" title="Realtime classroom responses">
       <div className={styles.promptList}>
         <div className={styles.promptItem}>
           <strong>Question</strong>
@@ -52,10 +52,7 @@ export function RenderIntroScene() {
         </div>
         <div className={styles.promptItem}>
           <strong>Answer</strong>
-          <p>
-            That can be done with functions hosted on <strong>Render</strong> (free tier): a shared session where
-            students send responses in realtime — not only passive page opens.
-          </p>
+          <p>It can be done by using the functions in Render.</p>
         </div>
       </div>
       <div className={styles.note} style={{ marginTop: 20 }}>
@@ -77,6 +74,12 @@ export function UsageLogScene() {
       <p className={styles.muted} style={{ marginTop: 10, maxWidth: 900 }}>
         Anonymous visit rows (example columns). No student names or SIDs.
       </p>
+      <figure className={styles.sheetFigure}>
+        <img
+          src={`${import.meta.env.BASE_URL}usage-log-sheet.png`}
+          alt="Google Sheet usage_log with columns timestamp, sessionId, page, project, userAgent"
+        />
+      </figure>
       <div className={styles.logGrid}>
         <article className={styles.card}>
           <p className={styles.cardNum}>01 · timestamp</p>
@@ -104,17 +107,8 @@ export function UsageLogScene() {
         <article className={styles.card}>
           <p className={styles.cardNum}>05 · userAgent</p>
           <h2>Browser string</h2>
-          <p>
-            The browser’s User-Agent (browser + OS family). The <em>same device and browser</em> usually sends the same
-            string — but so do many other students on the same Chrome/Windows build. It is <strong>not</strong> a
-            reliable unique student id, and it is easy to over-count or under-count if you treat it as a headcount.
-          </p>
+          <p>The browser’s User-Agent (browser + OS family).</p>
         </article>
-      </div>
-      <div className={styles.aside}>
-        <strong>Can userAgent tell me how many students visited?</strong> Only very roughly. Prefer counting distinct{" "}
-        <code>sessionId</code> values over a time window as “visits”, and treat any “unique users” estimate as a soft
-        lower/upper bound — never as a roster.
       </div>
     </SceneFrame>
   );

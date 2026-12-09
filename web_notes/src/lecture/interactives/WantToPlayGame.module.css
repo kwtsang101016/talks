@@ -1,0 +1,201 @@
+.root {
+  --blood: #8b0a0a;
+  --paper: #f3ebe0;
+  --ink: #1c1418;
+  --amber: #d4a017;
+  min-height: calc(100vh - 78px);
+  padding: 28px 20px 64px;
+  color: var(--ink);
+  font-family: "Source Sans 3", Inter, ui-sans-serif, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(139, 10, 10, 0.35), transparent 35%),
+    radial-gradient(circle at 90% 10%, rgba(212, 160, 23, 0.12), transparent 28%),
+    linear-gradient(180deg, #12090c 0%, #1a0f14 45%, #241018 100%);
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0;
+  font-family: Creepster, cursive;
+  font-size: clamp(36px, 8vw, 56px);
+  letter-spacing: 0.04em;
+  color: #f2d7d0;
+  text-align: center;
+  text-shadow: 0 0 24px rgba(139, 10, 10, 0.55);
+}
+
+.subtitle {
+  margin: 8px 0 22px;
+  text-align: center;
+  color: rgba(243, 235, 224, 0.78);
+  font-size: 15px;
+}
+
+.maskWrap {
+  display: grid;
+  justify-items: center;
+  margin: 4px 0 18px;
+}
+
+.mask {
+  width: min(168px, 42vw);
+  filter: drop-shadow(0 12px 22px rgba(139, 10, 10, 0.45));
+  transform-origin: 50% 18%;
+  animation: mask-idle 5s ease-in-out infinite;
+}
+
+.maskSpeaking {
+  animation: mask-talk 0.22s ease-in-out infinite;
+}
+
+.mouthClosed {
+  opacity: 1;
+}
+
+.mouthOpen {
+  opacity: 0;
+  transform-origin: 80px 124px;
+}
+
+.maskSpeaking .mouthClosed {
+  opacity: 0;
+}
+
+.maskSpeaking .mouthOpen {
+  opacity: 1;
+  animation: jaw 0.22s ease-in-out infinite;
+}
+
+@keyframes mask-idle {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(3px);
+  }
+}
+
+@keyframes mask-talk {
+  0%,
+  100% {
+    transform: rotate(-1deg) scale(1);
+  }
+  50% {
+    transform: rotate(1deg) scale(1.03);
+  }
+}
+
+@keyframes jaw {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.card {
+  background: var(--paper);
+  border: 3px solid #2a1212;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+  padding: 22px 22px 20px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blood);
+}
+
+.voiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.play {
+  appearance: none;
+  border: 3px solid #2a1212;
+  background: var(--blood);
+  color: #fff;
+  font: 800 13px/1 "Source Sans 3", Inter, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #2a1212;
+}
+
+.play:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #2a1212;
+}
+
+.play:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.quote {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.data {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.task {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.solution {
+  background: #1a1014;
+  color: #f3ebe0;
+  border: 2px dashed rgba(212, 160, 23, 0.45);
+  padding: 14px 16px;
+}
+
+.solution summary {
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--amber);
+}
+
+.solution[open] summary {
+  margin-bottom: 10px;
+}
+
+.solution p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.solution p:last-child {
+  margin-bottom: 0;
+}
+
+.footer {
+  margin-top: 22px;
+  text-align: center;
+  color: rgba(243, 235, 224, 0.55);
+  font-size: 13px;
+}
