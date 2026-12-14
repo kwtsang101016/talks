@@ -7,6 +7,9 @@ import {
   RenderIntroScene,
   RenderSetupScene,
   SheetSetupScene,
+  SkillCreateScene,
+  SkillSaveScene,
+  SkillUseScene,
   UsageLogScene,
 } from "./setupScenes";
 
@@ -29,4 +32,7 @@ export const SCENES: SceneMeta[] = [
   { id: "github-setup", chapter: "Setup", label: "GitHub account", Scene: GithubSetupScene },
   { id: "render-setup", chapter: "Setup", label: "Render account", Scene: RenderSetupScene },
   { id: "sheet-setup", chapter: "Setup", label: "Google Sheet logs", Scene: SheetSetupScene },
+  { id: "skill-save", chapter: "Reuse", label: "Save the framework", Scene: SkillSaveScene },
+  { id: "skill-create", chapter: "Reuse", label: "Create SKILL.md", Scene: SkillCreateScene },
+  { id: "skill-use", chapter: "Reuse", label: "Use Skill next course", Scene: SkillUseScene },
 ];
