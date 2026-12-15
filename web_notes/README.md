@@ -1,4 +1,4 @@
-# CUHK Expo 2026 — Free interactive web lectures
+# Beyond Contracted AI Teaching Platforms — Free interactive web lectures
 
 Live URL (after the `talks` repo + Pages are set up):
 

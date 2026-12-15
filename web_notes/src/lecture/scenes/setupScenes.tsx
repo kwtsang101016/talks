@@ -102,7 +102,7 @@ export function UsageLogScene() {
         <article className={styles.card}>
           <p className={styles.cardNum}>04 · project</p>
           <h2>Which deck</h2>
-          <p>Which set of slides / app sent the event (e.g. STA2002 introduction vs this Expo talk).</p>
+          <p>Which set of slides / app sent the event (e.g. STA2002 introduction vs this talk).</p>
         </article>
         <article className={styles.card}>
           <p className={styles.cardNum}>05 · userAgent</p>

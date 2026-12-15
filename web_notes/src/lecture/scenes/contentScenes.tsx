@@ -8,10 +8,9 @@ export function CoverScene() {
   return (
     <section className={`${styles.scene} ${styles.cover}`} id="cover">
       <div className={styles.coverInner}>
-        <p className={styles.kicker}>CUHK Teaching &amp; Learning Innovation Expo 2026</p>
+        <p className={styles.kicker}>CUHK Shenzhen</p>
         <h1 className={styles.coverTitle}>
-          Free interactive web lectures and a live classroom layer for undergraduate probability and statistics
-          (STA2002)
+          Beyond Contracted AI Teaching Platforms: Free, Instructor-hosted Tools You Can Change and Share
         </h1>
         <div className={styles.coverMeta}>
           <p className={styles.coverAuthors}>Ka Wai Tsang</p>
