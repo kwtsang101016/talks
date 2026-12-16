@@ -9,9 +9,11 @@ export function CoverScene() {
     <section className={`${styles.scene} ${styles.cover}`} id="cover">
       <div className={styles.coverInner}>
         <p className={styles.kicker}>CUHK Shenzhen</p>
-        <h1 className={styles.coverTitle}>
-          Beyond Contracted AI Teaching Platforms: Free, Instructor-hosted Tools You Can Change and Share
-        </h1>
+        <h1 className={styles.coverTitle}>SHIFT</h1>
+        <p className={styles.coverSubtitle}>Self-Hosted Instructor Free Tools</p>
+        <p className={styles.coverTagline}>
+          Interactive lectures · live class layer · usage logs — tools you host, change, and share
+        </p>
         <div className={styles.coverMeta}>
           <p className={styles.coverAuthors}>Ka Wai Tsang</p>
           <p className={styles.coverAffiliation}>

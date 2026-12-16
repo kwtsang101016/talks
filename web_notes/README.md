@@ -1,4 +1,4 @@
-# Beyond Contracted AI Teaching Platforms — Free interactive web lectures
+# SHIFT — Self-Hosted Instructor Free Tools
 
 Live URL (after the `talks` repo + Pages are set up):
 

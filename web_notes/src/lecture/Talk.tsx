@@ -73,7 +73,7 @@ export function Talk() {
             setIndex(0);
           }}
         >
-          CUHKSZ
+          SHIFT
         </a>
         <div className={styles.navCenter}>
           <button className={styles.navBtn} type="button" disabled={index === 0} onClick={() => setIndex((value) => value - 1)}>

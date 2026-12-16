@@ -4,4 +4,4 @@ Public talk slides hosted at [kwtsang101016.github.io/talks](https://kwtsang1010
 
 | Path | Talk |
 | --- | --- |
-| [`/web_notes`](https://kwtsang101016.github.io/talks/web_notes/) | Beyond Contracted AI Teaching Platforms — free interactive web lectures (STA2002) |
+| [`/web_notes`](https://kwtsang101016.github.io/talks/web_notes/) | SHIFT — Self-Hosted Instructor Free Tools (STA2002) |
