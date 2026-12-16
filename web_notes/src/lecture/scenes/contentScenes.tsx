@@ -9,7 +9,7 @@ export function CoverScene() {
     <section className={`${styles.scene} ${styles.cover}`} id="cover">
       <div className={styles.coverInner}>
         <p className={styles.kicker}>CUHK Shenzhen</p>
-        <h1 className={styles.coverTitle}>SHIFT</h1>
+        <h1 className={styles.coverTitle}>S.H.I.F.T.</h1>
         <p className={styles.coverSubtitle}>Self-Hosted Instructor Free Tools</p>
         <p className={styles.coverTagline}>
           Interactive lectures · live class layer · usage logs — tools you host, change, and share
@@ -22,9 +22,21 @@ export function CoverScene() {
         </div>
         <div className={styles.liveUrlBox}>
           <p className={styles.liveUrlLabel}>Follow along on your device</p>
-          <a className={styles.liveUrl} href={LIVE_URL} target="_blank" rel="noreferrer">
-            {LIVE_URL_DISPLAY}
-          </a>
+          <div className={styles.liveUrlRow}>
+            <img
+              className={styles.liveQr}
+              src={`${import.meta.env.BASE_URL}shift-live-qr.png`}
+              alt="QR code linking to the live talk slides"
+              width={168}
+              height={168}
+            />
+            <div className={styles.liveUrlText}>
+              <p className={styles.liveUrlHint}>Scan the QR code, or type:</p>
+              <a className={styles.liveUrl} href={LIVE_URL} target="_blank" rel="noreferrer">
+                {LIVE_URL_DISPLAY}
+              </a>
+            </div>
+          </div>
         </div>
         <p className={styles.hint}>I will wait a moment for everyone to open the link · then ← → or NEXT</p>
       </div>
